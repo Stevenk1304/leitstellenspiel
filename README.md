@@ -15,6 +15,9 @@ Eigene Tampermonkey-Skripte für leitstellenspiel.de.
 | `skripte/einsatz-helfer.js` | Im Alarmfenster: was der Einsatz braucht, was da ist und was fehlt; „Fehlendes auswählen“ hakt die nächsten passenden Fahrzeuge an |
 | `skripte/dashboard.js` | Alle wichtigen Zahlen auf einen Blick, mit Schnellzugriff auf die Werkzeuge |
 | `skripte/sprechwunsch.js` | 📻 Bestes Krankenhaus/Zelle bei Sprechwünschen markieren, danach automatisch zum nächsten |
+| `skripte/fahrzeug-suche.js` | 🔎 Fahrzeuge suchen (z.B. „FwK“, „RTW Bielen“): Wache, Status und aktueller Einsatz, Klick öffnet Fahrzeug/Wache/Einsatz |
+| `skripte/patienten.js` | Patienten-Übersicht: Einsätze, bei denen Patienten noch auf Fahrzeuge warten (z.B. offene Übergabeorte) |
+| `skripte/fahrzeuge-zurueck.js` | Erinnerung unten links, wenn Fahrzeuge lange am Einsatz stehen oder eine Wache kein einsatzbereites Fahrzeug mehr hat |
 | `skripte/fahrzeugnamen-karte.js` | 🏷️ Fahrzeugnamen auf der Karte dauerhaft ausblenden (abschaltbar) |
 | `skripte/themes.js` | 🎨 Farbschema für alle Werkzeuge |
 | `skripte/schnellstart.js` | ⭐ Lieblingswerkzeuge als Symbole in der Spiel-Leiste |
