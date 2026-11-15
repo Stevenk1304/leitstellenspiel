@@ -17,6 +17,9 @@
         .wc-stat.ok { background:rgba(46,160,67,.15); color:#5cd178; }
         .wc-stat.active { border-color:currentColor; }
         .wc-search { flex:1; min-width:160px; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:6px 10px; font-size:13px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.wc-search { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.wc-search::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .wc-list { overflow:auto; flex:1; padding:10px 14px 14px; display:flex; flex-direction:column; gap:10px; }
         .wc-card { background:#2a2e34; border:1px solid #3a3f47; border-left:4px solid #2ea043; border-radius:8px; padding:10px 14px; }
         .wc-card.err { border-left-color:#c9302c; }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LSS Skripte
 // @namespace    https://github.com/Stevenk1304/leitstellenspiel
-// @version      3.20261113.2347
+// @version      3.20261115.1209
 // @description  Eigene Werkzeuge für leitstellenspiel.de (Menü 🛠 Werkzeuge in der Spiel-Leiste)
 // @match        https://www.leitstellenspiel.de/*
 // @match        https://leitstellenspiel.de/*
@@ -1453,6 +1453,9 @@ const lss = (() => {
         .wc-stat.ok { background:rgba(46,160,67,.15); color:#5cd178; }
         .wc-stat.active { border-color:currentColor; }
         .wc-search { flex:1; min-width:160px; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:6px 10px; font-size:13px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.wc-search { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.wc-search::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .wc-list { overflow:auto; flex:1; padding:10px 14px 14px; display:flex; flex-direction:column; gap:10px; }
         .wc-card { background:#2a2e34; border:1px solid #3a3f47; border-left:4px solid #2ea043; border-radius:8px; padding:10px 14px; }
         .wc-card.err { border-left-color:#c9302c; }
@@ -1684,6 +1687,9 @@ const lss = (() => {
         .fu-legend { display:flex; align-items:center; gap:5px; }
         .fu-legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
         .fu-search { flex:1; min-width:150px; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:6px 10px; font-size:13px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.fu-search { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.fu-search::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .fu-list { overflow:auto; flex:1; }
         .fu-table { width:100%; border-collapse:collapse; font-size:13px; }
         .fu-table th { position:sticky; top:0; background:#22252a; color:#8b929c; font-weight:600; text-align:right; padding:8px 8px; border-bottom:1px solid #3a3f47; cursor:pointer; user-select:none; white-space:nowrap; }
@@ -3727,6 +3733,9 @@ const lss = (() => {
     const STYLE = `
         .fs-top { display:flex; gap:10px; align-items:center; padding:12px 18px; border-bottom:1px solid #3a3f47; background:#1c1f23; }
         .fs-input { flex:1; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:8px 12px; font-size:14px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.fs-input { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.fs-input::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .fs-only { color:#aab0b8; font-size:12px; white-space:nowrap; }
         .fs-list { overflow:auto; flex:1; padding:4px 0 12px; }
         .fs-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 110px minmax(0,1.2fr); align-items:center; gap:12px; padding:7px 18px; font-size:13px; border-bottom:1px solid #2e3238; }
@@ -4332,6 +4341,12 @@ const lss = (() => {
     // Neueste zuerst; version muss bei jedem neuen Eintrag größer werden
     const CHANGELOG = [
         {
+            version: 28, date: '15.11.2026', title: 'Suchfelder wieder lesbar',
+            items: [
+                '🐛 In Fahrzeug-Suche, Fahrzeug-Übersicht und Wachen-Check war die Schrift im Suchfeld dunkel auf dunklem Grund. Sie ist jetzt hell',
+            ],
+        },
+        {
             version: 27, date: '13.11.2026', title: 'Wahrscheinliche Fahrzeuge mit auswählen',
             items: [
                 '✓ „Fehlendes auswählen“ nimmt jetzt auch Fahrzeuge mit, die zu 50 % oder mehr gebraucht werden, z.B. NEF 80 %. Darunter (z.B. Drehleiter 20 %) weiterhin nicht',
@@ -4571,4 +4586,4 @@ const lss = (() => {
 })();
 
 /* exported LSS_BUILD */
-var LSS_BUILD = {"built":"2026-11-13T22:47:48.557Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1665],["personal-werben.js",1820],["auslastung.js",1927],["einsatz-helfer.js",2079],["dashboard.js",2930],["kauf-berater.js",3153],["sprechwunsch.js",3345],["fahrzeug-suche.js",3701],["fahrzeuge-zurueck.js",3862],["fahrzeugnamen-karte.js",4029],["patienten.js",4101],["schnellstart.js",4244],["changelog.js",4323]]};
+var LSS_BUILD = {"built":"2026-11-15T11:09:37.586Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1668],["personal-werben.js",1826],["auslastung.js",1933],["einsatz-helfer.js",2085],["dashboard.js",2936],["kauf-berater.js",3159],["sprechwunsch.js",3351],["fahrzeug-suche.js",3707],["fahrzeuge-zurueck.js",3871],["fahrzeugnamen-karte.js",4038],["patienten.js",4110],["schnellstart.js",4253],["changelog.js",4332]]};

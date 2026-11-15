@@ -10,6 +10,12 @@
     // Neueste zuerst; version muss bei jedem neuen Eintrag größer werden
     const CHANGELOG = [
         {
+            version: 28, date: '15.11.2026', title: 'Suchfelder wieder lesbar',
+            items: [
+                '🐛 In Fahrzeug-Suche, Fahrzeug-Übersicht und Wachen-Check war die Schrift im Suchfeld dunkel auf dunklem Grund. Sie ist jetzt hell',
+            ],
+        },
+        {
             version: 27, date: '13.11.2026', title: 'Wahrscheinliche Fahrzeuge mit auswählen',
             items: [
                 '✓ „Fehlendes auswählen“ nimmt jetzt auch Fahrzeuge mit, die zu 50 % oder mehr gebraucht werden, z.B. NEF 80 %. Darunter (z.B. Drehleiter 20 %) weiterhin nicht',

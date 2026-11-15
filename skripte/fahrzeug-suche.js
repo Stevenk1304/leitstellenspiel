@@ -27,6 +27,9 @@
     const STYLE = `
         .fs-top { display:flex; gap:10px; align-items:center; padding:12px 18px; border-bottom:1px solid #3a3f47; background:#1c1f23; }
         .fs-input { flex:1; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:8px 12px; font-size:14px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.fs-input { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.fs-input::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .fs-only { color:#aab0b8; font-size:12px; white-space:nowrap; }
         .fs-list { overflow:auto; flex:1; padding:4px 0 12px; }
         .fs-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 110px minmax(0,1.2fr); align-items:center; gap:12px; padding:7px 18px; font-size:13px; border-bottom:1px solid #2e3238; }

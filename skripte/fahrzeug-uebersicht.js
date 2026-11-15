@@ -20,6 +20,9 @@
         .fu-legend { display:flex; align-items:center; gap:5px; }
         .fu-legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
         .fu-search { flex:1; min-width:150px; background:#2a2e34; border:1px solid #3a3f47; border-radius:6px; color:#e6e6e6; padding:6px 10px; font-size:13px; }
+        /* Das Spiel färbt Eingabefelder sonst dunkel auf dunkel */
+        .lssr-dialog input.fu-search { color:#e6e6e6 !important; -webkit-text-fill-color:#e6e6e6 !important; background:#2a2e34 !important; caret-color:#e6e6e6; }
+        .lssr-dialog input.fu-search::placeholder { color:#8b929c !important; -webkit-text-fill-color:#8b929c !important; }
         .fu-list { overflow:auto; flex:1; }
         .fu-table { width:100%; border-collapse:collapse; font-size:13px; }
         .fu-table th { position:sticky; top:0; background:#22252a; color:#8b929c; font-weight:600; text-align:right; padding:8px 8px; border-bottom:1px solid #3a3f47; cursor:pointer; user-select:none; white-space:nowrap; }
