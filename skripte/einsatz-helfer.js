@@ -92,7 +92,7 @@
         thw_command_4: ['MTW-FGr K', [148]],
         energy_supply: ['NEA 50', [110, 111, 175, 179]],
         energy_supply_2: ['NEA 200', [112, 113, 180]],
-        water_damage_pump: ['Schmutzwasserpumpen', [101]],
+        water_damage_pump: ['Schmutzwasserpumpen', [101, 102]],
         thw_bridge_construction_equipment: ['MzGW (FGr BrB)', [181]],
         thw_bridge_construction_crane: ['Mobilkran', [182]],
         thw_bridge_construction_trailer: ['Anh Plattform', [183]],
@@ -112,7 +112,7 @@
         coastal_boat_large: ['Seenotrettungskreuzer', [159]],
         oneof_coastal_rescue_boat_or_boat_large: ['Seenotrettungsboot/-kreuzer', [159, 160]],
         animal_rescue: ['Tierrettung', [185, 186]],
-        pump: ['Pumpen', []],
+        pump: ['Schmutzwasserpumpen', [101, 102]], // im Spiel: "Benötigte Schmutzwasserpumpen" (Anh SwPu, Anh 7)
         min_pump_speed: ['Mindest-Pumpleistung (l/min)', []],
         lift: ['Hubschrauber mit Winde', [156, 157, 'eq:winch']],
         patient_transport: ['Krankentransport', []],
@@ -439,17 +439,21 @@
     const sumFor = (counts, typeIds) => typeIds.reduce((s, t) => s + (counts[t] || 0), 0);
 
     // Wasser bzw. Schaum der vorhandenen Fahrzeuge aus der LSSM-API
+    // Menge je Fahrzeugtyp; 'sewagePump' = Pumpenleistung nur von Schmutzwasserpumpen (Anh SwPu, Anh 7)
+    const capOf = (type, field) => field === 'sewagePump'
+        ? (type?.pumpType === 'sewage' ? type.pumpCapacity || 0 : 0)
+        : type?.[field] || 0;
     const tankFor = (counts, types, field) =>
-        Object.entries(counts).reduce((s, [t, n]) => s + (types[t]?.[field] || 0) * n, 0);
+        Object.entries(counts).reduce((s, [t, n]) => s + capOf(types[t], field) * n, 0);
 
     function buildRows(m, counts, types) {
         const rows = [];
         for (const [key, needed] of Object.entries(m.req)) {
             if (key === 'personnel_educations' || typeof needed !== 'number') continue;
-            if (key === 'water_needed' || key === 'foam_needed') {
-                const field = key === 'water_needed' ? 'waterTank' : 'foamTank';
+            if (key === 'water_needed' || key === 'foam_needed' || key === 'min_pump_speed') {
+                const field = { water_needed: 'waterTank', foam_needed: 'foamTank', min_pump_speed: 'sewagePump' }[key];
                 rows.push({
-                    label: key === 'water_needed' ? 'Wasser (Liter)' : 'Schaum (Liter)', needed, chance: null, tank: field,
+                    label: { water_needed: 'Wasser (Liter)', foam_needed: 'Schaum (Liter)', min_pump_speed: 'Pumpenleistung (l/min)' }[key], needed, chance: null, tank: field,
                     scene: tankFor(counts.scene, types, field), driving: tankFor(counts.driving, types, field), selected: tankFor(counts.selected, types, field),
                 });
                 continue;
@@ -586,7 +590,7 @@
         const picked = [];
         const fits = (r, v) => {
             if (r.typeIds) return r.typeIds.includes(v.type) || (v.equip ?? []).some(id => r.typeIds.includes(id));
-            if (r.tank) return (types[v.type]?.[r.tank] || 0) > 0;
+            if (r.tank) return capOf(types[v.type], r.tank) > 0;
             if (r.org) {
                 const org = orgOf(types[v.type]);
                 const allowed = org === r.org || m.inclusions?.[org]?.includes(r.org);

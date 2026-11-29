@@ -10,6 +10,13 @@
     // Neueste zuerst; version muss bei jedem neuen Eintrag größer werden
     const CHANGELOG = [
         {
+            version: 29, date: '29.11.2026', title: 'Schmutzwasserpumpen im Einsatz-Helfer',
+            items: [
+                '💧 „Schmutzwasserpumpen“ (z.B. bei Tunnel unter Wasser) sind jetzt bekannt: Anh SwPu und Anh 7. „Fehlendes auswählen“ hakt sie an, das Spiel nimmt das Zugfahrzeug dazu',
+                'Neue Zeile „Pumpenleistung (l/min)“ für Einsätze mit Mindest-Pumpenleistung, z.B. 27.000 beim großen Tunnel (Anh SwPu 15.000 + Anh 7 12.400)',
+            ],
+        },
+        {
             version: 28, date: '15.11.2026', title: 'Suchfelder wieder lesbar',
             items: [
                 '🐛 In Fahrzeug-Suche, Fahrzeug-Übersicht und Wachen-Check war die Schrift im Suchfeld dunkel auf dunklem Grund. Sie ist jetzt hell',

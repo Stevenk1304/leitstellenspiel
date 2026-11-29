@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LSS Skripte
 // @namespace    https://github.com/Stevenk1304/leitstellenspiel
-// @version      3.20261115.1209
+// @version      3.20261129.0212
 // @description  Eigene Werkzeuge für leitstellenspiel.de (Menü 🛠 Werkzeuge in der Spiel-Leiste)
 // @match        https://www.leitstellenspiel.de/*
 // @match        https://leitstellenspiel.de/*
@@ -2176,7 +2176,7 @@ const lss = (() => {
         thw_command_4: ['MTW-FGr K', [148]],
         energy_supply: ['NEA 50', [110, 111, 175, 179]],
         energy_supply_2: ['NEA 200', [112, 113, 180]],
-        water_damage_pump: ['Schmutzwasserpumpen', [101]],
+        water_damage_pump: ['Schmutzwasserpumpen', [101, 102]],
         thw_bridge_construction_equipment: ['MzGW (FGr BrB)', [181]],
         thw_bridge_construction_crane: ['Mobilkran', [182]],
         thw_bridge_construction_trailer: ['Anh Plattform', [183]],
@@ -2196,7 +2196,7 @@ const lss = (() => {
         coastal_boat_large: ['Seenotrettungskreuzer', [159]],
         oneof_coastal_rescue_boat_or_boat_large: ['Seenotrettungsboot/-kreuzer', [159, 160]],
         animal_rescue: ['Tierrettung', [185, 186]],
-        pump: ['Pumpen', []],
+        pump: ['Schmutzwasserpumpen', [101, 102]], // im Spiel: "Benötigte Schmutzwasserpumpen" (Anh SwPu, Anh 7)
         min_pump_speed: ['Mindest-Pumpleistung (l/min)', []],
         lift: ['Hubschrauber mit Winde', [156, 157, 'eq:winch']],
         patient_transport: ['Krankentransport', []],
@@ -2523,17 +2523,21 @@ const lss = (() => {
     const sumFor = (counts, typeIds) => typeIds.reduce((s, t) => s + (counts[t] || 0), 0);
 
     // Wasser bzw. Schaum der vorhandenen Fahrzeuge aus der LSSM-API
+    // Menge je Fahrzeugtyp; 'sewagePump' = Pumpenleistung nur von Schmutzwasserpumpen (Anh SwPu, Anh 7)
+    const capOf = (type, field) => field === 'sewagePump'
+        ? (type?.pumpType === 'sewage' ? type.pumpCapacity || 0 : 0)
+        : type?.[field] || 0;
     const tankFor = (counts, types, field) =>
-        Object.entries(counts).reduce((s, [t, n]) => s + (types[t]?.[field] || 0) * n, 0);
+        Object.entries(counts).reduce((s, [t, n]) => s + capOf(types[t], field) * n, 0);
 
     function buildRows(m, counts, types) {
         const rows = [];
         for (const [key, needed] of Object.entries(m.req)) {
             if (key === 'personnel_educations' || typeof needed !== 'number') continue;
-            if (key === 'water_needed' || key === 'foam_needed') {
-                const field = key === 'water_needed' ? 'waterTank' : 'foamTank';
+            if (key === 'water_needed' || key === 'foam_needed' || key === 'min_pump_speed') {
+                const field = { water_needed: 'waterTank', foam_needed: 'foamTank', min_pump_speed: 'sewagePump' }[key];
                 rows.push({
-                    label: key === 'water_needed' ? 'Wasser (Liter)' : 'Schaum (Liter)', needed, chance: null, tank: field,
+                    label: { water_needed: 'Wasser (Liter)', foam_needed: 'Schaum (Liter)', min_pump_speed: 'Pumpenleistung (l/min)' }[key], needed, chance: null, tank: field,
                     scene: tankFor(counts.scene, types, field), driving: tankFor(counts.driving, types, field), selected: tankFor(counts.selected, types, field),
                 });
                 continue;
@@ -2670,7 +2674,7 @@ const lss = (() => {
         const picked = [];
         const fits = (r, v) => {
             if (r.typeIds) return r.typeIds.includes(v.type) || (v.equip ?? []).some(id => r.typeIds.includes(id));
-            if (r.tank) return (types[v.type]?.[r.tank] || 0) > 0;
+            if (r.tank) return capOf(types[v.type], r.tank) > 0;
             if (r.org) {
                 const org = orgOf(types[v.type]);
                 const allowed = org === r.org || m.inclusions?.[org]?.includes(r.org);
@@ -4341,6 +4345,13 @@ const lss = (() => {
     // Neueste zuerst; version muss bei jedem neuen Eintrag größer werden
     const CHANGELOG = [
         {
+            version: 29, date: '29.11.2026', title: 'Schmutzwasserpumpen im Einsatz-Helfer',
+            items: [
+                '💧 „Schmutzwasserpumpen“ (z.B. bei Tunnel unter Wasser) sind jetzt bekannt: Anh SwPu und Anh 7. „Fehlendes auswählen“ hakt sie an, das Spiel nimmt das Zugfahrzeug dazu',
+                'Neue Zeile „Pumpenleistung (l/min)“ für Einsätze mit Mindest-Pumpenleistung, z.B. 27.000 beim großen Tunnel (Anh SwPu 15.000 + Anh 7 12.400)',
+            ],
+        },
+        {
             version: 28, date: '15.11.2026', title: 'Suchfelder wieder lesbar',
             items: [
                 '🐛 In Fahrzeug-Suche, Fahrzeug-Übersicht und Wachen-Check war die Schrift im Suchfeld dunkel auf dunklem Grund. Sie ist jetzt hell',
@@ -4586,4 +4597,4 @@ const lss = (() => {
 })();
 
 /* exported LSS_BUILD */
-var LSS_BUILD = {"built":"2026-11-15T11:09:37.586Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1668],["personal-werben.js",1826],["auslastung.js",1933],["einsatz-helfer.js",2085],["dashboard.js",2936],["kauf-berater.js",3159],["sprechwunsch.js",3351],["fahrzeug-suche.js",3707],["fahrzeuge-zurueck.js",3871],["fahrzeugnamen-karte.js",4038],["patienten.js",4110],["schnellstart.js",4253],["changelog.js",4332]]};
+var LSS_BUILD = {"built":"2026-11-29T01:12:31.135Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1668],["personal-werben.js",1826],["auslastung.js",1933],["einsatz-helfer.js",2085],["dashboard.js",2940],["kauf-berater.js",3163],["sprechwunsch.js",3355],["fahrzeug-suche.js",3711],["fahrzeuge-zurueck.js",3875],["fahrzeugnamen-karte.js",4042],["patienten.js",4114],["schnellstart.js",4257],["changelog.js",4336]]};
