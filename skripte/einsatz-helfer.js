@@ -600,11 +600,13 @@
         };
         // Fahrzeug-Anforderungen zuerst, dann Wasser/Schaum, dann Personal: Fahrzeuge bringen oft beides mit
         const order = r => (r.typeIds ? 0 : r.tank ? 1 : 2);
+        const refused = new Set();
         for (let guard = 0; guard < 80; guard++) {
             const open = computeRows()
                 .filter(r => r.missing > 0 && wanted(r) && !r.unknown && (r.typeIds || r.tank || r.org))
                 .sort((a, b) => order(a) - order(b));
-            const free = alarmList(ownVehicles).filter(v => !v.checked);
+            // Gesperrte Haken überspringen: z.B. ein Anhänger, dessen Zugfahrzeug gerade unterwegs ist
+            const free = alarmList(ownVehicles).filter(v => !v.checked && !v.input.disabled && !refused.has(v.input));
             let choice = null;
             for (const r of open) {
                 // Hubschrauber nur, wenn kein Fahrzeug am Boden passt (z.B. NEF vor RTH)
@@ -614,6 +616,11 @@
             }
             if (!choice) break;
             choice.input.click();
+            // Nimmt das Spiel den Haken nicht an, dieses Fahrzeug nicht noch einmal versuchen
+            if (!choice.input.checked) {
+                refused.add(choice.input);
+                continue;
+            }
             picked.push(choice);
         }
         const stillMissing = computeRows().filter(r => r.missing > 0 && wanted(r));

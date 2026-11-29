@@ -14,6 +14,7 @@
             items: [
                 '💧 „Schmutzwasserpumpen“ (z.B. bei Tunnel unter Wasser) sind jetzt bekannt: Anh SwPu und Anh 7. „Fehlendes auswählen“ hakt sie an, das Spiel nimmt das Zugfahrzeug dazu',
                 'Neue Zeile „Pumpenleistung (l/min)“ für Einsätze mit Mindest-Pumpenleistung, z.B. 27.000 beim großen Tunnel (Anh SwPu 15.000 + Anh 7 12.400)',
+                '🐛 „Fehlendes auswählen“ überspringt jetzt gesperrte Fahrzeuge (z.B. Anhänger, deren Zugfahrzeug unterwegs ist) und nimmt das nächste freie. Vorher kam „80 Fahrzeuge ausgewählt“, obwohl nichts angehakt war',
             ],
         },
         {

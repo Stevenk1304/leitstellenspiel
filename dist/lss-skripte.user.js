@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LSS Skripte
 // @namespace    https://github.com/Stevenk1304/leitstellenspiel
-// @version      3.20261129.0212
+// @version      3.20261129.0217
 // @description  Eigene Werkzeuge für leitstellenspiel.de (Menü 🛠 Werkzeuge in der Spiel-Leiste)
 // @match        https://www.leitstellenspiel.de/*
 // @match        https://leitstellenspiel.de/*
@@ -2684,11 +2684,13 @@ const lss = (() => {
         };
         // Fahrzeug-Anforderungen zuerst, dann Wasser/Schaum, dann Personal: Fahrzeuge bringen oft beides mit
         const order = r => (r.typeIds ? 0 : r.tank ? 1 : 2);
+        const refused = new Set();
         for (let guard = 0; guard < 80; guard++) {
             const open = computeRows()
                 .filter(r => r.missing > 0 && wanted(r) && !r.unknown && (r.typeIds || r.tank || r.org))
                 .sort((a, b) => order(a) - order(b));
-            const free = alarmList(ownVehicles).filter(v => !v.checked);
+            // Gesperrte Haken überspringen: z.B. ein Anhänger, dessen Zugfahrzeug gerade unterwegs ist
+            const free = alarmList(ownVehicles).filter(v => !v.checked && !v.input.disabled && !refused.has(v.input));
             let choice = null;
             for (const r of open) {
                 // Hubschrauber nur, wenn kein Fahrzeug am Boden passt (z.B. NEF vor RTH)
@@ -2698,6 +2700,11 @@ const lss = (() => {
             }
             if (!choice) break;
             choice.input.click();
+            // Nimmt das Spiel den Haken nicht an, dieses Fahrzeug nicht noch einmal versuchen
+            if (!choice.input.checked) {
+                refused.add(choice.input);
+                continue;
+            }
             picked.push(choice);
         }
         const stillMissing = computeRows().filter(r => r.missing > 0 && wanted(r));
@@ -4349,6 +4356,7 @@ const lss = (() => {
             items: [
                 '💧 „Schmutzwasserpumpen“ (z.B. bei Tunnel unter Wasser) sind jetzt bekannt: Anh SwPu und Anh 7. „Fehlendes auswählen“ hakt sie an, das Spiel nimmt das Zugfahrzeug dazu',
                 'Neue Zeile „Pumpenleistung (l/min)“ für Einsätze mit Mindest-Pumpenleistung, z.B. 27.000 beim großen Tunnel (Anh SwPu 15.000 + Anh 7 12.400)',
+                '🐛 „Fehlendes auswählen“ überspringt jetzt gesperrte Fahrzeuge (z.B. Anhänger, deren Zugfahrzeug unterwegs ist) und nimmt das nächste freie. Vorher kam „80 Fahrzeuge ausgewählt“, obwohl nichts angehakt war',
             ],
         },
         {
@@ -4597,4 +4605,4 @@ const lss = (() => {
 })();
 
 /* exported LSS_BUILD */
-var LSS_BUILD = {"built":"2026-11-29T01:12:31.135Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1668],["personal-werben.js",1826],["auslastung.js",1933],["einsatz-helfer.js",2085],["dashboard.js",2940],["kauf-berater.js",3163],["sprechwunsch.js",3355],["fahrzeug-suche.js",3711],["fahrzeuge-zurueck.js",3875],["fahrzeugnamen-karte.js",4042],["patienten.js",4114],["schnellstart.js",4257],["changelog.js",4336]]};
+var LSS_BUILD = {"built":"2026-11-29T01:17:49.416Z","files":[["gemeinsam.js",24],["themes.js",502],["fahrzeuge-umbenennen.js",581],["personal-zuweisen.js",681],["personal-verschieben.js",1161],["wachen-check.js",1437],["fahrzeug-uebersicht.js",1668],["personal-werben.js",1826],["auslastung.js",1933],["einsatz-helfer.js",2085],["dashboard.js",2947],["kauf-berater.js",3170],["sprechwunsch.js",3362],["fahrzeug-suche.js",3718],["fahrzeuge-zurueck.js",3882],["fahrzeugnamen-karte.js",4049],["patienten.js",4121],["schnellstart.js",4264],["changelog.js",4343]]};

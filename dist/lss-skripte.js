@@ -2664,11 +2664,13 @@ const lss = (() => {
         };
         // Fahrzeug-Anforderungen zuerst, dann Wasser/Schaum, dann Personal: Fahrzeuge bringen oft beides mit
         const order = r => (r.typeIds ? 0 : r.tank ? 1 : 2);
+        const refused = new Set();
         for (let guard = 0; guard < 80; guard++) {
             const open = computeRows()
                 .filter(r => r.missing > 0 && wanted(r) && !r.unknown && (r.typeIds || r.tank || r.org))
                 .sort((a, b) => order(a) - order(b));
-            const free = alarmList(ownVehicles).filter(v => !v.checked);
+            // Gesperrte Haken überspringen: z.B. ein Anhänger, dessen Zugfahrzeug gerade unterwegs ist
+            const free = alarmList(ownVehicles).filter(v => !v.checked && !v.input.disabled && !refused.has(v.input));
             let choice = null;
             for (const r of open) {
                 // Hubschrauber nur, wenn kein Fahrzeug am Boden passt (z.B. NEF vor RTH)
@@ -2678,6 +2680,11 @@ const lss = (() => {
             }
             if (!choice) break;
             choice.input.click();
+            // Nimmt das Spiel den Haken nicht an, dieses Fahrzeug nicht noch einmal versuchen
+            if (!choice.input.checked) {
+                refused.add(choice.input);
+                continue;
+            }
             picked.push(choice);
         }
         const stillMissing = computeRows().filter(r => r.missing > 0 && wanted(r));
@@ -4329,6 +4336,7 @@ const lss = (() => {
             items: [
                 '💧 „Schmutzwasserpumpen“ (z.B. bei Tunnel unter Wasser) sind jetzt bekannt: Anh SwPu und Anh 7. „Fehlendes auswählen“ hakt sie an, das Spiel nimmt das Zugfahrzeug dazu',
                 'Neue Zeile „Pumpenleistung (l/min)“ für Einsätze mit Mindest-Pumpenleistung, z.B. 27.000 beim großen Tunnel (Anh SwPu 15.000 + Anh 7 12.400)',
+                '🐛 „Fehlendes auswählen“ überspringt jetzt gesperrte Fahrzeuge (z.B. Anhänger, deren Zugfahrzeug unterwegs ist) und nimmt das nächste freie. Vorher kam „80 Fahrzeuge ausgewählt“, obwohl nichts angehakt war',
             ],
         },
         {
@@ -4577,4 +4585,4 @@ const lss = (() => {
 })();
 
 /* exported LSS_BUILD */
-var LSS_BUILD = {"built":"2026-11-29T01:12:31.135Z","files":[["gemeinsam.js",4],["themes.js",482],["fahrzeuge-umbenennen.js",561],["personal-zuweisen.js",661],["personal-verschieben.js",1141],["wachen-check.js",1417],["fahrzeug-uebersicht.js",1648],["personal-werben.js",1806],["auslastung.js",1913],["einsatz-helfer.js",2065],["dashboard.js",2920],["kauf-berater.js",3143],["sprechwunsch.js",3335],["fahrzeug-suche.js",3691],["fahrzeuge-zurueck.js",3855],["fahrzeugnamen-karte.js",4022],["patienten.js",4094],["schnellstart.js",4237],["changelog.js",4316]]};
+var LSS_BUILD = {"built":"2026-11-29T01:17:49.416Z","files":[["gemeinsam.js",4],["themes.js",482],["fahrzeuge-umbenennen.js",561],["personal-zuweisen.js",661],["personal-verschieben.js",1141],["wachen-check.js",1417],["fahrzeug-uebersicht.js",1648],["personal-werben.js",1806],["auslastung.js",1913],["einsatz-helfer.js",2065],["dashboard.js",2927],["kauf-berater.js",3150],["sprechwunsch.js",3342],["fahrzeug-suche.js",3698],["fahrzeuge-zurueck.js",3862],["fahrzeugnamen-karte.js",4029],["patienten.js",4101],["schnellstart.js",4244],["changelog.js",4323]]};
